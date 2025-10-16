@@ -1,0 +1,51 @@
+@charset "UTF-8";
+body {
+    background-color: #B97A57;
+    width: auto;
+    height: auto;
+    background-image: url(gen.png),url(gen.png),url(gen.png),url(gen.png);
+    background-position: left 0px top 100px, left 0px top 150px, left 0px top 200px, left 0px top 250px;
+    background-repeat: repeat-x,repeat-x,repeat-x,repeat-x;
+}
+.hole{
+    position: relative;
+}
+.hole1 img{
+    position:absolute;
+    width: 400px;
+    height: 450px;
+    right: 100px;
+    top: -30px;
+}
+.gen{
+    position: relative;
+}
+.gen1 img{
+    position:absolute;
+    width: 300px;
+    height: 5px;
+    right: 150px;
+    top: 92px;
+}
+.gen2 img{
+    position:absolute;
+    width: 300px;
+    height: 5px;
+    right: 150px;
+    top: 142px;
+}
+.gen3 img{
+    position:absolute;
+    width: 300px;
+    height: 5px;
+    right: 150px;
+    top: 192px;
+}
+.gen4 img{
+    position:absolute;
+    width: 300px;
+    height: 5px;
+    right: 150px;
+    top: 242px;
+}
+
