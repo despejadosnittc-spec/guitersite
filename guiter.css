@@ -17,35 +17,75 @@ body {
     right: 100px;
     top: -30px;
 }
-.gen{
-    position: relative;
+.slider-window { /* スライダー全体のウィンドウ */
+  width: 700px;         /* 固定幅（400pxから800pxに変更） */
+  height: 300px;        /* 固定高さ */
+  right: 200px;
+  overflow: hidden;     /* はみ出した部分を隠す */
+  border: 1px solid #ccc; /* 枠線 */
+  position: relative;   /* 子要素の絶対配置の基準 */
+  margin: 40px auto;    /* 上下40px、中央寄せ */
+  background: #f0f0f0;  /* 背景色 */
+  user-select: none;    /* ドラッグ時のテキスト選択防止 */
 }
-.gen1 img{
-    position:absolute;
-    width: 300px;
-    height: 5px;
-    right: 150px;
-    top: 92px;
+.slider-content { /* スライドする要素全体 */
+  position: absolute;   /* 親を基準に絶対配置 */
+  top: 0;               /* 上端に配置 */
+  left: 0;              /* 左端に配置（動的に変更） */
+  height: 100%;         /* 親要素の高さに合わせる */
+  width: calc(12 * 2cm + 4cm); /* 12本 × 2cm間隔 + 左右2cm = 28cm */
+  display: flex;        /* 横並びに配置 */
+  align-items: flex-start; /* 上揃えに変更 */
+  padding: 30px 2cm;    /* 上30px、左右に2cmの余白 */
+  box-sizing: border-box; /* パディングを含めて幅を計算 */
+  user-select: none;    /* テキスト選択防止 */
+  -webkit-user-drag: none; /* Safari用ドラッグ防止 */
+  -webkit-user-select: none; /* Safari用選択防止 */
 }
-.gen2 img{
-    position:absolute;
-    width: 300px;
-    height: 5px;
-    right: 150px;
-    top: 142px;
+.slider-content.smooth { /* ボタンクリック時のみ適用 */
+  transition: left 0.3s ease-out; /* 滑らかなアニメーション */
 }
-.gen3 img{
-    position:absolute;
-    width: 300px;
-    height: 5px;
-    right: 150px;
-    top: 192px;
+.line-container { /* 線と数字を含むコンテナ */
+  display: flex;        /* 縦並びに配置 */
+  flex-direction: column; /* 縦方向に配置 */
+  align-items: center;  /* 横中央揃え */
+  margin-right: calc(2cm - 2px); /* 2cm間隔（線の太さを引く） */
+  height: 100%;         /* 高さを親に合わせる */
 }
-.gen4 img{
-    position:absolute;
-    width: 300px;
-    height: 5px;
-    right: 150px;
-    top: 242px;
+.line-container:last-child { /* 最後のコンテナ */
+  margin-right: 0;      /* 右余白なし */
 }
-
+.vertical-line { /* 縦線のスタイル */
+  width: 2px;           /* 線の太さ */
+  height: 200px;        /* 線の高さを150pxから200pxに変更 */
+  background: #4caf50;  /* 緑色の線 */
+  flex-shrink: 0;       /* 縮小しない */
+}
+.line-number { /* 線の下の数字 */
+  margin-top: 10px;     /* 線との間隔 */
+  font-size: 1em;       /* 文字サイズ */
+  color: #333;          /* 文字色 */
+  font-weight: bold;    /* 太字 */
+}
+.slider-btn { /* 左右のスライドボタン */
+  position: absolute;   /* 親を基準に絶対配置 */
+  top: 50%;             /* 上端から50%の位置 */
+  transform: translateY(-50%); /* 縦中央揃え */
+  background: #fff;     /* 背景色 */
+  border: 1px solid #ccc; /* 枠線 */
+  cursor: pointer;      /* ポインター表示 */
+  z-index: 4;           /* 前面に表示 */
+  width: 30px;          /* 幅 */
+  height: 30px;         /* 高さ */
+  font-size: 1.2em;     /* 文字サイズ */
+  display: flex;        /* 中身を中央揃え */
+  align-items: center;  /* 縦中央揃え */
+  justify-content: center; /* 横中央揃え */
+  opacity: 0.8;         /* 半透明 */
+  transition: opacity 0.2s; /* ホバー時のアニメーション */
+}
+.slider-btn:hover { /* ボタンホバー時 */
+  opacity: 1;          /* 不透明に */
+}
+.slider-btn.left { left: 0; }   /* 左ボタンを左端に配置 */
+.slider-btn.right { right: 0; } /* 右ボタンを右端に配置 */
